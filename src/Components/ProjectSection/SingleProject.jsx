@@ -3,8 +3,16 @@ import TiltCard from "../Common/TiltCard";
 import { FiExternalLink, FiGithub, FiArrowUpRight } from "react-icons/fi";
 
 const SingleProject = ({ project, index }) => {
-  const { name, description, tags, picture, liveLink, githubLink, featured } =
-    project;
+  const {
+    name,
+    description,
+    tags,
+    picture,
+    liveLink,
+    githubLink,
+    serverLink,
+    featured,
+  } = project;
 
   return (
     <TiltCard
@@ -33,10 +41,10 @@ const SingleProject = ({ project, index }) => {
           </span>
 
           <a
-            href={liveLink}
+            href={liveLink || githubLink}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Open ${name} live demo`}
+            aria-label={`Open ${name}`}
             className="w-8 h-8 rounded-full bg-white/95 dark:bg-[#030712]/85 backdrop-blur-md border border-blue-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-gray-300 hover:text-[#2563EB] dark:hover:text-cyan hover:border-[#2563EB] dark:hover:border-cyan transition-colors shadow-xs"
           >
             <FiArrowUpRight className="text-sm" />
@@ -71,7 +79,15 @@ const SingleProject = ({ project, index }) => {
         </div>
 
         {/* Action Buttons */}
-        <div className="pt-4 border-t border-blue-100/80 dark:border-white/5 grid grid-cols-2 gap-3">
+        <div
+          className={`pt-4 border-t border-blue-100/80 dark:border-white/5 grid gap-3 ${
+            serverLink && liveLink
+              ? "grid-cols-3"
+              : serverLink || liveLink
+              ? "grid-cols-2"
+              : "grid-cols-1"
+          }`}
+        >
           <a
             href={githubLink}
             target="_blank"
@@ -79,18 +95,32 @@ const SingleProject = ({ project, index }) => {
             className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100/90 hover:bg-slate-200 border border-slate-200 dark:bg-white/5 dark:border-white/10 dark:hover:border-cyan/40 text-xs font-mono text-[#0F172A] dark:text-gray-200 dark:hover:text-white transition-all duration-300 shadow-xs"
           >
             <FiGithub className="text-sm" />
-            <span>Code</span>
+            <span>{serverLink ? "Client Repo" : "Source Code"}</span>
           </a>
 
-          <a
-            href={liveLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#7C3AED] hover:from-[#1D4ED8] hover:via-[#0891B2] hover:to-[#6D28D9] text-xs font-mono font-bold text-white transition-all duration-300 shadow-[0_4px_16px_rgba(37,99,235,0.25)] hover:shadow-[0_6px_20px_rgba(124,58,237,0.35)] dark:from-cyan dark:to-blue-600 dark:hover:from-cyan dark:hover:to-purple-600 dark:text-slate-950 dark:shadow-[0_0_15px_rgba(0,245,255,0.3)] hover:scale-[1.02]"
-          >
-            <FiExternalLink className="text-sm" />
-            <span>Live Demo</span>
-          </a>
+          {serverLink && (
+            <a
+              href={serverLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100/90 hover:bg-slate-200 border border-slate-200 dark:bg-white/5 dark:border-white/10 dark:hover:border-cyan/40 text-xs font-mono text-[#0F172A] dark:text-gray-200 dark:hover:text-white transition-all duration-300 shadow-xs"
+            >
+              <FiGithub className="text-sm" />
+              <span>Server Repo</span>
+            </a>
+          )}
+
+          {liveLink && (
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#7C3AED] hover:from-[#1D4ED8] hover:via-[#0891B2] hover:to-[#6D28D9] text-xs font-mono font-bold text-white transition-all duration-300 shadow-[0_4px_16px_rgba(37,99,235,0.25)] hover:shadow-[0_6px_20px_rgba(124,58,237,0.35)] dark:from-cyan dark:to-blue-600 dark:hover:from-cyan dark:hover:to-purple-600 dark:text-slate-950 dark:shadow-[0_0_15px_rgba(0,245,255,0.3)] hover:scale-[1.02]"
+            >
+              <FiExternalLink className="text-sm" />
+              <span>Live Demo</span>
+            </a>
+          )}
         </div>
       </div>
     </TiltCard>
